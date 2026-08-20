@@ -1,11 +1,18 @@
- # Problemas encontrados
+ ## Problemas encontrados
 
-3 erros de sintaxe/execução:
 
-Faltava ; 
+ # Erros de Sintaxe / Execução
 
-Warning: Undefined variable $usuarioEditar in C:\xampp\htdocs\Pedro_Vieira_2026\caca_erros_CRUD_2\index.php on line 81
+$result vs $resultado: A busca salvava em $result, mas a tabela usava $resultado->fetch_assoc().
 
-Warning: Undefined variable $resultado in C:\xampp\htdocs\Pedro_Vieira_2026\caca_erros_CRUD_2\index.php on line 151
+Falta do bloco $_GET['editar']: Não havia código para carregar os dados do usuário ao clicar em editar.
 
-Fatal error: Uncaught Error: Call to a member function fetch_assoc() on null in C:\xampp\htdocs\Pedro_Vieira_2026\caca_erros_CRUD_2\index.php:151 Stack trace: #0 {main} thrown in C:\xampp\htdocs\Pedro_Vieira_2026\caca_erros_CRUD_2\index.php on line 151
+Aviso de variável indefinida: $usuarioEditar causava warning por não ser inicializada como null.
+
+ ## Falha de Segurança
+Exclusão via GET (Risco CSRF): O comando de deletar roda diretamente via link URL. Isso permite que um usuário seja induzido a excluir registros indesejadamente ao clicar em um link malicioso.
+
+Solução: Adicionou-se confirmação via JavaScript no front-end (recomendado converter para requisição POST).
+
+## Evidências dos Testes
+CRUD Validado: Cadastro, listagem, carregamento de edição e exclusão de usuários testados e funcionando sem erros.

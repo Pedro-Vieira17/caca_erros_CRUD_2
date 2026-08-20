@@ -11,31 +11,28 @@ if ($conn->connect_error) {
     die("Erro na conexão: " . $conn->connect_error); 
 }
 
-//CADASTRAR
-if (isset($_POST['cadastrar'])) {
+$usuarioEditar = null;
 
+// CADASTRAR
+if (isset($_POST['cadastrar'])) {
     $nome = $_POST['nome'];
     $email = $_POST['email'];
-   
 
     $sql = "INSERT INTO usuarios (nome, email) VALUES (?, ?)";
     $stmt = $conn->prepare($sql);
-
     $stmt->bind_param("ss", $nome, $email);
     $stmt->execute();
 
-   header("Location: index.php");
+    header("Location: index.php");
     exit();
 }
 
-//EXCLUIR
+// EXCLUIR
 if (isset($_GET['excluir'])) {
-
     $id = $_GET['excluir'];
 
     $sql = "DELETE FROM usuarios WHERE id = ?";
     $stmt = $conn->prepare($sql);
-
     $stmt->bind_param("i", $id);
     $stmt->execute();
 
@@ -43,16 +40,25 @@ if (isset($_GET['excluir'])) {
     exit();
 }
 
-//EDITAR
-if (isset($_POST['editar'])) {
+// CARREGAR DADOS PARA EDITAR
+if (isset($_GET['editar'])) {
+    $id = $_GET['editar'];
 
+    $sql = "SELECT id, nome, email FROM usuarios WHERE id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $usuarioEditar = $stmt->get_result()->fetch_assoc();
+}
+
+// EDITAR (SALVAR ALTERAÇÕES)
+if (isset($_POST['editar'])) {
     $id = $_POST['id'];
     $nome = $_POST['nome'];
     $email = $_POST['email'];
 
     $sql = "UPDATE usuarios SET nome = ?, email = ? WHERE id = ?";
     $stmt = $conn->prepare($sql);
-
     $stmt->bind_param("ssi", $nome, $email, $id); 
     $stmt->execute();
 
@@ -60,9 +66,9 @@ if (isset($_POST['editar'])) {
     exit();
 }
     
-//BUSCAR USUÁRIOS
+// BUSCAR USUÁRIOS
 $sql = "SELECT id, nome, email FROM usuarios ORDER BY id DESC";
-$result = $conn->query($sql);
+$resultado = $conn->query($sql);
 
 ?>
 
